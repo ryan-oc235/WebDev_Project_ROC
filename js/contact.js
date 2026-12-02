@@ -1,129 +1,71 @@
-// Contact form validation for John O'Reilly Cars
+// JavaScript form validation for the John O'Reilly Cars contact form.
+// HTML validation (required, type="email") can be switched off by the
+// user, so JavaScript checks every field again before the form is sent.
 
-const form = document.getElementById("contact-form");
-const successMessage = document.getElementById("form-success");
+function validateForm() {
+    // Get the values the user typed in (trim removes extra spaces)
+    let firstName = document.getElementById("firstName").value.trim();
+    let lastName = document.getElementById("lastName").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let reason = document.getElementById("reason").value;
+    let message = document.getElementById("message").value.trim();
 
-// The HTML attributes (required, type="email", etc.) still work if
-// JavaScript is turned off. When JavaScript is on, we switch off the
-// browser's pop-ups and show our own clearer messages under each field.
-form.noValidate = true;
+    // Regular expression from the lecture to check the email format:
+    // text, then @, then text, then a dot, then more text
+    let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Letters, spaces, hyphens and apostrophes only (e.g. "O'Reilly", "Mary-Kate")
-const namePattern = /^[A-Za-zÀ-ſ' -]+$/;
+    // Regular expression for names: letters, spaces, hyphens and
+    // apostrophes only (so names like O'Reilly are allowed)
+    let nameRegex = /^[A-Za-z' -]+$/;
 
-// Something@something.something
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    // 1. Blank field checks
+    if (firstName === "") {
+        alert("Please enter your first name.");
+        return false;
+    }
 
-// Show an error message under a field and mark it as invalid
-function showError(field, message) {
-    const errorSpan = document.getElementById(field.id + "-error");
-    errorSpan.textContent = message;
-    field.classList.add("invalid");
-    field.setAttribute("aria-invalid", "true");
+    if (lastName === "") {
+        alert("Please enter your last name.");
+        return false;
+    }
+
+    if (email === "") {
+        alert("Please enter your email address.");
+        return false;
+    }
+
+    if (reason === "") {
+        alert("Please choose a reason for your inquiry.");
+        return false;
+    }
+
+    if (message === "") {
+        alert("Please enter a message.");
+        return false;
+    }
+
+    // 2. Format checks
+    if (!nameRegex.test(firstName) || !nameRegex.test(lastName)) {
+        alert("Names can only contain letters, spaces, hyphens and apostrophes.");
+        return false;
+    }
+
+    if (!emailRegex.test(email)) {
+        alert("Please enter a valid email address, e.g. name@example.com");
+        return false;
+    }
+
+    // 3. Length check
+    if (message.length < 10) {
+        alert("Your message must be at least 10 characters long.");
+        return false;
+    }
+
+    // Everything is valid
+    alert("Thank you " + firstName + ", your message has been sent!");
+
+    // There is no server to send the data to yet, so clear the form
+    // and return false to stay on the page.
+    document.getElementById("contact-form").reset();
+    return false;
 }
-
-// Clear the error message for a field
-function clearError(field) {
-    const errorSpan = document.getElementById(field.id + "-error");
-    errorSpan.textContent = "";
-    field.classList.remove("invalid");
-    field.removeAttribute("aria-invalid");
-}
-
-// Check one field. Returns true if it is valid.
-function validateField(field) {
-    const value = field.value.trim();
-
-    if (field.id === "first-name" || field.id === "last-name") {
-        const label = field.id === "first-name" ? "first name" : "last name";
-        if (value === "") {
-            showError(field, "Please enter your " + label + ".");
-            return false;
-        }
-        if (value.length < 2) {
-            showError(field, "Your " + label + " must be at least 2 letters.");
-            return false;
-        }
-        if (!namePattern.test(value)) {
-            showError(field, "Your " + label + " can only contain letters, spaces, hyphens and apostrophes.");
-            return false;
-        }
-    }
-
-    if (field.id === "email") {
-        if (value === "") {
-            showError(field, "Please enter your email address.");
-            return false;
-        }
-        if (!emailPattern.test(value)) {
-            showError(field, "Please enter a valid email address, e.g. name@example.com.");
-            return false;
-        }
-    }
-
-    if (field.id === "reason") {
-        if (value === "") {
-            showError(field, "Please choose a reason for your inquiry.");
-            return false;
-        }
-    }
-
-    if (field.id === "message") {
-        if (value === "") {
-            showError(field, "Please enter a message.");
-            return false;
-        }
-        if (value.length < 10) {
-            showError(field, "Your message must be at least 10 characters long.");
-            return false;
-        }
-    }
-
-    clearError(field);
-    return true;
-}
-
-const fields = form.querySelectorAll("input, select, textarea");
-
-// Check each field when the user leaves it, and re-check while
-// they fix a field that already has an error
-fields.forEach(function (field) {
-    field.addEventListener("blur", function () {
-        validateField(field);
-    });
-
-    field.addEventListener("input", function () {
-        if (field.classList.contains("invalid")) {
-            validateField(field);
-        }
-    });
-});
-
-// Check every field when the form is submitted
-form.addEventListener("submit", function (event) {
-    event.preventDefault();
-    successMessage.textContent = "";
-
-    let formIsValid = true;
-    let firstInvalidField = null;
-
-    fields.forEach(function (field) {
-        if (!validateField(field)) {
-            formIsValid = false;
-            if (firstInvalidField === null) {
-                firstInvalidField = field;
-            }
-        }
-    });
-
-    if (!formIsValid) {
-        // Move the cursor to the first field that needs fixing
-        firstInvalidField.focus();
-        return;
-    }
-
-    // No server is set up yet, so just thank the user and clear the form
-    const firstName = document.getElementById("first-name").value.trim();
-    successMessage.textContent = "Thanks " + firstName + ", your message has been sent!";
-    form.reset();
-});

@@ -29,55 +29,40 @@
             back to you as soon as I can.
         </p>
 
-        <!-- HTML validation: required, maxlength, minlength and type="email"
-             are checked by the browser first. JavaScript (js/contact.js)
-             then adds extra checks and shows error messages. -->
-        <form id="contact-form" class="contact-form" action="#" method="post">
+        <!-- action: where the data would be sent (no server yet, so "#")
+             method: post, because the form contains personal details
+             onsubmit: runs the JavaScript validation before the form is sent -->
+        <form id="contact-form" class="contact-form" action="#" method="post"
+              onsubmit="return validateForm()">
 
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="first-name">First Name</label>
-                    <input type="text" id="first-name" name="firstName"
-                           required maxlength="50" autocomplete="given-name">
-                    <span class="error" id="first-name-error" aria-live="polite"></span>
-                </div>
+            <!-- Each <label> uses "for" to link it to its input (for screen readers) -->
+            <label for="firstName">First Name:</label>
+            <input type="text" id="firstName" name="firstName"
+                   placeholder="e.g. John" maxlength="50" required>
 
-                <div class="form-group">
-                    <label for="last-name">Last Name</label>
-                    <input type="text" id="last-name" name="lastName"
-                           required maxlength="50" autocomplete="family-name">
-                    <span class="error" id="last-name-error" aria-live="polite"></span>
-                </div>
-            </div>
+            <label for="lastName">Last Name:</label>
+            <input type="text" id="lastName" name="lastName"
+                   placeholder="e.g. O'Reilly" maxlength="50" required>
 
-            <div class="form-group">
-                <label for="email">Email Address</label>
-                <input type="email" id="email" name="email"
-                       required maxlength="100" autocomplete="email">
-                <span class="error" id="email-error" aria-live="polite"></span>
-            </div>
+            <!-- HTML validation: type="email" checks the email format -->
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" name="email"
+                   placeholder="email address" maxlength="100" required>
 
-            <div class="form-group">
-                <label for="reason">Reason for Inquiry</label>
-                <select id="reason" name="reason" required>
-                    <option value="">-- Please choose an option --</option>
-                    <option value="general">General</option>
-                    <option value="feedback">Feedback</option>
-                    <option value="technical-support">Technical Support</option>
-                </select>
-                <span class="error" id="reason-error" aria-live="polite"></span>
-            </div>
+            <label for="reason">Reason for Inquiry:</label>
+            <select id="reason" name="reason" required>
+                <option value="">-- Please choose an option --</option>
+                <option value="general">General</option>
+                <option value="feedback">Feedback</option>
+                <option value="technical support">Technical Support</option>
+            </select>
 
-            <div class="form-group">
-                <label for="message">Message</label>
-                <textarea id="message" name="message" rows="6"
-                          required minlength="10" maxlength="1000"></textarea>
-                <span class="error" id="message-error" aria-live="polite"></span>
-            </div>
+            <!-- textarea is used for multiple lines of text -->
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" cols="40" rows="6"
+                      placeholder="Type your message here" maxlength="500" required></textarea>
 
-            <button type="submit" class="btn">Send Message</button>
-
-            <p class="success" id="form-success" aria-live="polite"></p>
+            <input type="submit" value="Send Message" class="btn">
 
         </form>
 

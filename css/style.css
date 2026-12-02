@@ -152,36 +152,22 @@ footer {
 
 /* ---------- Contact form ---------- */
 
+/* Flexbox: labels and inputs stacked in a column */
 .contact-form {
     display: flex;
     flex-direction: column;
-    gap: 15px;
-    max-width: 650px;
+    max-width: 600px;
 }
 
-/* Flexbox: first and last name side by side */
-.form-row {
-    display: flex;
-    gap: 20px;
-}
-
-.form-row .form-group {
-    flex: 1;
-}
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-}
-
-.form-group label {
+.contact-form label {
     font-weight: bold;
+    margin-top: 15px;
     margin-bottom: 5px;
 }
 
-.form-group input,
-.form-group select,
-.form-group textarea {
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
     font-family: Arial, sans-serif;
     font-size: 16px;
     padding: 10px;
@@ -190,37 +176,22 @@ footer {
     transition: border-color 0.3s ease;
 }
 
-.form-group textarea {
-    resize: vertical;
+/* Block the user from resizing the text area */
+.contact-form textarea {
+    resize: none;
 }
 
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
+/* Highlight the field the user is typing in */
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
     border-color: #f5a623;
     outline: 2px solid #f5a623;
 }
 
-/* Accessibility: errors use a thick red border AND a text message,
-   so they don't rely on colour alone */
-.form-group .invalid {
-    border-color: #c0392b;
-    border-width: 3px;
-}
-
-.error {
-    color: #c0392b;
-    font-size: 15px;
-    margin-top: 4px;
-}
-
-.success {
-    color: #1e7d32;
-    font-weight: bold;
-}
-
 .contact-form .btn {
     align-self: flex-start;
+    margin-top: 20px;
     cursor: pointer;
     font-size: 16px;
 }
@@ -264,12 +235,7 @@ footer {
         text-align: center;
     }
 
-    /* Contact form: names stack, button goes full width */
-    .form-row {
-        flex-direction: column;
-        gap: 15px;
-    }
-
+    /* Contact form: button goes full width */
     .contact-form .btn {
         align-self: stretch;
     }
