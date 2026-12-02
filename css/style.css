@@ -35,6 +35,14 @@ header {
     color: #f5a623;
 }
 
+/* Flexbox: nav links sit in a row, centred, with a gap between them */
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 10px;
+}
+
 /* Descendant selector */
 /* Accessibility (colour blindness): links are underlined and bold,
    so they don't rely on colour alone */
@@ -42,11 +50,17 @@ nav a {
     color: white;
     font-weight: bold;
     text-decoration: underline;
+    padding: 6px 14px;
+    border-radius: 4px;
+    /* Transition: colour change fades in smoothly on hover */
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Pseudo-class selector */
-nav a:hover {
-    color: #f5a623;
+/* Pseudo-class selector - hover effect for links */
+nav a:hover,
+nav a:focus {
+    background-color: #f5a623;
+    color: #222222;
 }
 
 /* Task 2: Box model - white box keeps text readable over the background */
@@ -57,10 +71,72 @@ main {
     padding: 20px;
     border: 3px solid #222222;
     background-color: white;
+    /* Animation: main content fades and slides in when the page loads */
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 h2 {
     color: #222222;
+}
+
+/* Images shrink to fit smaller screens */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Flexbox: car image and text side by side */
+.car-feature {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 30px;
+}
+
+.car-image {
+    flex: 1;
+}
+
+.car-text {
+    flex: 1;
+}
+
+.photo-credit {
+    font-size: 14px;
+    color: #555555;
+    margin-top: 5px;
+}
+
+/* Button with hover effect */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #222222;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    border: 2px solid #222222;
+    border-radius: 5px;
+    /* Transition: colour change and lift on hover */
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.btn:hover,
+.btn:focus {
+    background-color: #f5a623;
+    color: #222222;
+    transform: translateY(-3px);
 }
 
 /* Task 2: Box model */
@@ -72,4 +148,85 @@ footer {
     background-color: #222222;
     color: white;
     text-align: center;
+}
+
+/* ---------- Responsive design (media queries) ---------- */
+
+/* Mobile devices (width < 600px) */
+@media (max-width: 599px) {
+    body {
+        font-size: 16px;
+    }
+
+    header {
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    /* Nav links stack on top of each other */
+    nav {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    main {
+        width: auto;
+        margin: 15px 10px;
+        padding: 15px;
+    }
+
+    /* Image goes above the text instead of beside it */
+    .car-feature {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .btn {
+        display: block;
+        text-align: center;
+    }
+
+    footer {
+        height: auto;
+    }
+}
+
+/* Tablets (width between 600px and 1024px) */
+@media (min-width: 600px) and (max-width: 1024px) {
+    main {
+        width: 90%;
+    }
+
+    .car-feature {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+}
+
+/* Desktop screens (width > 1024px) */
+@media (min-width: 1025px) {
+    main {
+        max-width: 1000px;
+        padding: 30px 40px;
+    }
+
+    header h1 {
+        font-size: 40px;
+    }
+}
+
+/* Accessibility: turn off motion for people who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    main {
+        animation: none;
+    }
+
+    nav a,
+    .btn {
+        transition: none;
+    }
 }

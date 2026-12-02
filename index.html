@@ -14,7 +14,7 @@
         <p class="tagline">Cars, passion and the occasional bad joke.</p>
 
         <nav>
-            <a href="index.html">Home</a> |
+            <a href="index.html">Home</a>
             <a href="about.html">About</a>
         </nav>
     </header>
@@ -31,20 +31,29 @@
 
         <h2>Car of the Week</h2>
 
-        <!-- Accessibility: descriptive alt text for screen readers -->
-        <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7"
-             alt="A white sports car with its headlights on, parked in a dark garage"
-             width="500">
+        <!-- Flexbox: image and text sit side by side on bigger screens -->
+        <div class="car-feature">
+            <div class="car-image">
+                <!-- Accessibility: descriptive alt text for screen readers -->
+                <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7"
+                     alt="A white sports car with its headlights on, parked in a dark garage"
+                     width="500">
 
-        <p>Photo from Unsplash</p>
+                <p class="photo-credit">Photo from Unsplash</p>
+            </div>
 
-        <h3>This Week's Car</h3>
+            <div class="car-text">
+                <h3>This Week's Car</h3>
 
-        <p>
-            This week's car is one that <strong>definitely stands out</strong>.
-            It looks fast, it sounds good and it probably costs
-            more than my first car ever did!
-        </p>
+                <p>
+                    This week's car is one that <strong>definitely stands out</strong>.
+                    It looks fast, it sounds good and it probably costs
+                    more than my first car ever did!
+                </p>
+
+                <a href="about.html" class="btn">Read My Story</a>
+            </div>
+        </div>
 
         <h2>Why Cars?</h2>
 
